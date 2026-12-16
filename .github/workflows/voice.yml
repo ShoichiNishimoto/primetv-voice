@@ -1,7 +1,10 @@
 name: voice
 
-# Every hour on weekdays (JST 7:25-19:25): ask the app to build the next hour's
+# Every hour on weekdays (JST 7:25-19:25): ask the app to check for breaking
+# news (a backup for when nobody is watching) and to build the next hour's
 # program, then synthesize the lines that have no voice yet and send them back.
+# The app also starts this workflow right away (prepare=false) when breaking
+# news needs voices.
 on:
   schedule:
     # JST Mon-Fri 7:25 and 8:25 (= UTC Sun-Thu 22:25, 23:25)
@@ -42,4 +45,5 @@ jobs:
           APP_URL: ${{ secrets.APP_URL }}
           PRIMETV_VOICE_SECRET: ${{ secrets.PRIMETV_VOICE_SECRET }}
           PREPARE: ${{ github.event_name == 'schedule' || inputs.prepare }}
+          WATCH: ${{ github.event_name == 'schedule' }}
         run: node scripts/voice.mjs

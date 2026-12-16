@@ -3,7 +3,7 @@
 // only counts.
 //
 // env: APP_URL (e.g. https://example.com), PRIMETV_VOICE_SECRET, PREPARE ("true" to
-// build the next program first)
+// build the next program first), WATCH ("true" to check for breaking news first)
 
 import { execFile } from 'node:child_process'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -77,6 +77,15 @@ const synthesize = async (dir, v, speed, intonation) => {
 
 const main = async () => {
   const started = Date.now()
+  if (process.env.WATCH === 'true') {
+    try {
+      const w = await callApp('/api/primetv/watch')
+      console.log(`watched: interrupts=${w.interrupts} captions=${w.captions}`)
+    } catch (e) {
+      // The watch is only a backup; keep making voices
+      console.error(`watch failed: ${e.message}`)
+    }
+  }
   if (process.env.PREPARE === 'true') {
     const r = await callApp('/api/primetv/jobs/prepare', { method: 'POST' })
     console.log(`prepared: slot=${r.slot ?? 'off-air'} lines=${r.lines}`)
