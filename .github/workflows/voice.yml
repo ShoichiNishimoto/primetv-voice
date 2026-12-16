@@ -40,6 +40,6 @@ jobs:
       - name: Make voices
         env:
           APP_URL: ${{ secrets.APP_URL }}
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          PRIMETV_VOICE_SECRET: ${{ secrets.PRIMETV_VOICE_SECRET }}
           PREPARE: ${{ github.event_name == 'schedule' || inputs.prepare }}
         run: node scripts/voice.mjs

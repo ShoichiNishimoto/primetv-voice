@@ -15,7 +15,7 @@ VOICEVOX:玄野武宏、VOICEVOX:麒ヶ島宗麟、VOICEVOX:四国めたん、VO
 | 名前 | 中身 |
 | --- | --- |
 | `APP_URL` | アプリの URL |
-| `CRON_SECRET` | アプリの定期実行の鍵 |
+| `PRIMETV_VOICE_SECRET` | 声作り専用の鍵（アプリの同じ名前の環境変数と同じ値） |
 
 ## メモ
 

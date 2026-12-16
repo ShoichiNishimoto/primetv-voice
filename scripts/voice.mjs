@@ -2,7 +2,7 @@
 // The script never prints the lines themselves (the program is not public),
 // only counts.
 //
-// env: APP_URL (e.g. https://example.com), CRON_SECRET, PREPARE ("true" to
+// env: APP_URL (e.g. https://example.com), PRIMETV_VOICE_SECRET, PREPARE ("true" to
 // build the next program first)
 
 import { execFile } from 'node:child_process'
@@ -14,14 +14,14 @@ import { promisify } from 'node:util'
 const run = promisify(execFile)
 const engine = 'http://127.0.0.1:50021'
 const app = (process.env.APP_URL ?? '').replace(/\/$/, '')
-const secret = process.env.CRON_SECRET ?? ''
+const secret = process.env.PRIMETV_VOICE_SECRET ?? ''
 const auth = { Authorization: `Bearer ${secret}` }
 /** Stop asking for more work after this long (the job has 45 minutes). */
 const BudgetMs = 35 * 60 * 1000
 const Batch = 10
 
 if (!app || !secret) {
-  console.error('APP_URL and CRON_SECRET are required')
+  console.error('APP_URL and PRIMETV_VOICE_SECRET are required')
   process.exit(1)
 }
 
